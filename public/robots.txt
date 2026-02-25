@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://ladolcepausa.eu/sitemap.xml
