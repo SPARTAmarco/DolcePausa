@@ -2,760 +2,61 @@
 <html lang="it">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>I Nostri Lavori | La Dolce Pausa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.growthbook.io">
+    <meta name="description"
+        content="Galleria dei nostri lavori: pasticceria artigianale, torte per occasioni speciali, aperitivi e sfiziosità presso La Dolce Pausa.">
+    <meta property="og:title" content="I Nostri Lavori | La Dolce Pausa">
+    <meta property="og:description"
+        content="Galleria dei nostri lavori: pasticceria artigianale, torte per occasioni speciali, aperitivi.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://www.ladolcepausacolzate.it/i-nostri-lavori.html">
     <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
-            rel="stylesheet">
-    </noscript>
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        referrerpolicy="no-referrer" rel="stylesheet" />
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="style.css?v=cache_fix_final">
     <style>
-        /* 
-   Modern "Hygge" Bar Website Style
-   Palette: 
-   - Primary (Background): #FFFDD0 (Cream)
-   - Accent (Wood): #8B4513 (Saddle Brown)
-   - Accent Light (Wood Soft): #A0522D (Sienna)
-   - Neutral (White): #FFFFFF
-   - Text (Dark): #2D2D2D
-   - Natural (Sage): #87A96B (Desaturated Sage Green)
-*/
-
-
-        :root {
-            --color-primary: #d8c6afff;
-            /* pale-oak */
-            --color-accent: #b79d8cff;
-            /* khaki-beige */
-            --color-accent-light: #beb3a2ff;
-            /* khaki-beige-2 */
-            --color-white: #ffffff;
-            --color-neutral: #d3dee4ff;
-            /* alice-blue */
-            --color-text: #232c3bff;
-            /* jet-black */
-            --color-sage: #87A96B;
-
-            --font-heading: 'Lora', serif;
-            --font-body: 'Montserrat', sans-serif;
-
-            --transition: all 0.3s ease;
+        html {
+            scroll-behavior: smooth;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .pattern-stripes {
+            background-image: repeating-linear-gradient(90deg,
+                    #B3E5FC,
+                    #B3E5FC 55px,
+                    #ffffff 55px,
+                    #ffffff 110px);
         }
 
-        body {
-            background-color: var(--color-primary);
-            color: var(--color-text);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
+        .dark .pattern-stripes {
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(50, 60, 70, 0.3) 40px,
+                    rgba(50, 60, 70, 0.3) 80px);
         }
 
-        h1,
-        h2,
-        h3 {
-            font-family: var(--font-heading);
-            color: var(--color-text);
-            /* jet-black */
-            line-height: 1.3;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: var(--transition);
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header & Navigation */
-        header {
-            background-color: var(--color-primary);
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-text);
-            /* Jet Black for better contrast */
-        }
-
-        .logo-img {
-            height: 60px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-            z-index: 1001;
-        }
-
-        .mobile-menu-toggle span {
-            display: block;
-            width: 25px;
-            height: 3px;
-            background-color: var(--color-text);
-            margin: 5px 0;
-            transition: var(--transition);
-        }
-
-        .mobile-menu-toggle.active span:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-
-        .mobile-menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mobile-menu-toggle.active span:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
-
-        .nav-links a:hover {
-            color: var(--color-white);
-            /* White hover provides better contrast on Pale Oak background */
-        }
-
-        .btn-book {
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 12px 25px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .btn-book:hover {
-            background-color: var(--color-accent-light);
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 90vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .hero-bg img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(216, 198, 175, 0.9), rgba(216, 198, 175, 0.2));
-        }
-
-        .hero-content {
-            max-width: 600px;
-            padding: 40px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: var(--color-text);
-        }
-
-        .btn-cta {
-            display: inline-block;
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 15px 35px;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .btn-cta:hover {
-            background-color: var(--color-accent-light);
-        }
-
-        /* Sections General */
-        section {
-            padding: 50px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .section-title p {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Lo Staff & I Nostri Lavori */
-        .staff-page,
-        .works-page {
-            padding: 100px 0;
-        }
-
-        .staff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            margin-top: 50px;
-        }
-
-        .staff-member {
-            text-align: center;
-            background: var(--color-white);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .staff-member:hover {
-            transform: translateY(-10px);
-        }
-
-        .staff-img-placeholder {
-            width: 150px;
-            height: 150px;
-            background: var(--color-neutral);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid var(--color-accent);
-        }
-
-        .staff-member h3 {
-            margin-bottom: 10px;
-        }
-
-        .staff-member p {
-            color: var(--color-accent);
-            font-weight: 600;
-            font-style: italic;
-        }
-
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .work-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            aspect-ratio: 1/1;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            background: var(--color-neutral);
-        }
-
-        .work-item-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .work-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .work-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .work-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-            padding: 20px;
-            color: white;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .work-item:hover .work-overlay {
+        .gallery-card:hover .gallery-overlay {
             opacity: 1;
         }
 
-        .work-overlay h3 {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
+        .category-btn.active {
+            background-color: #8B5E3C;
             color: white;
-        }
-
-        .work-overlay p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* In Evidenza (Menu Preview) */
-        .menu-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-
-        .menu-category {
-            background: var(--color-white);
-            padding: 40px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-        }
-
-        .category-icon {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 20px;
-            background-color: var(--color-accent);
-        }
-
-        /* SVG icons for categories */
-        .icon-breakfast {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,13H18.8L18,17L14,21H4L2,17V11H4V7L10,4.2L12,5.1V3H14V5.1L20,3V13M14,13H18L18,11H4V13H10C10,14.1 10.9,15 12,15S14,14.1 14,13M12,17C10.9,17 10,17.9 10,19H14C14,17.9 13.1,17 12,17Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .icon-lunch {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2H16C16,4.21 17.79,6 20,6' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .icon-coffee {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2,21V19H20V21H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20M6,5V13A2,2 0 0,0 8,15H14A2,2 0 0,0 16,13V5H6Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .menu-category h3 {
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        .menu-list {
-            margin-bottom: 30px;
-        }
-
-        .menu-list li {
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .btn-center {
-            display: flex;
-            justify-content: center;
-            margin-top: 60px;
-        }
-
-        /* Contacts */
-        .contacts-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .info-item {
-            margin-bottom: 30px;
-        }
-
-        .info-item h4 {
-            color: var(--color-text);
-            /* Jet Black for better contrast */
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-
-        .map-container {
-            height: 400px;
-            background: #e5e5e5;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 60px 0 20px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 60px;
-            margin-bottom: 40px;
-        }
-
-        .footer-about h3 {
-            color: var(--color-white);
-            margin-bottom: 20px;
-        }
-
-        .footer-links h4 {
-            margin-bottom: 20px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .social-icon {
-            width: 24px;
-            height: 24px;
-            background-color: #232c3bff;
-        }
-
-        .social-icon.dark {
-            background-color: #232c3bff;
-        }
-
-        .social-icon.facebook {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .social-icon.instagram {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 10px;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 4px;
-        }
-
-        .newsletter-form button {
-            background-color: var(--color-text);
-            /* Dark button on dark footer? Or white? */
-            color: var(--color-white);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.85rem;
-            opacity: 0.8;
-        }
-
-        /* Awards Section */
-        .awards {
-            background-color: var(--color-white);
-        }
-
-        .awards-grid {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-        }
-
-        .award-item {
-            text-align: center;
-            max-width: 300px;
-        }
-
-        .award-img {
-            width: 200px;
-            height: auto;
-            margin: 0 auto 20px;
-            display: block;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 992px) {
-            .container {
-                padding: 0 30px;
-            }
-
-            .hero h1 {
-                font-size: 3rem;
-            }
-
-            .atmosfera-grid,
-            .menu-preview-grid,
-            .footer-grid,
-            .contacts-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-bg::after {
-                background: rgba(216, 198, 175, 0.8);
-            }
-
-            .footer-grid {
-                gap: 40px;
-                text-align: center;
-            }
-
-            .social-links {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 15px 0;
-            }
-
-            .logo-img {
-                height: 50px;
-            }
-
-            .logo span {
-                font-size: 1.2rem;
-            }
-
-            .mobile-menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 80%;
-                height: 100vh;
-                background-color: var(--color-primary);
-                flex-direction: column;
-                justify-content: center;
-                gap: 30px;
-                transition: 0.5s ease;
-                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
-                z-index: 1000;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 1.5rem;
-                font-family: var(--font-heading);
-            }
-
-            .hero {
-                height: 70vh;
-                text-align: center;
-            }
-
-            .hero-content {
-                padding: 20px;
-                margin: 0 auto;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .section-title {
-                margin-bottom: 40px;
-            }
-
-            .section-title h2 {
-                font-size: 2rem;
-            }
-
-            section {
-                padding: 40px 0;
-            }
-
-            .awards-grid {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .map-container {
-                height: 300px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .btn-cta {
-                padding: 12px 25px;
-                width: 100%;
-                text-align: center;
-            }
-
-            .staff-grid,
-            .works-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-    <style>
-        .works-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 50px;
-        }
-
-        .work-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            aspect-ratio: 1/1;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            background: var(--color-white);
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        .work-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .work-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .work-card:hover img {
-            transform: scale(1.08);
-        }
-
-        .work-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 20px;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-            color: white;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .work-card:hover .work-info {
-            opacity: 1;
-        }
-
-        .work-info h3 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            color: #fff;
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-
-        .work-info p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-            font-family: var(--font-body);
-        }
-
-        @media (max-width: 600px) {
-            .works-gallery {
-                grid-template-columns: 1fr;
-            }
+            border-color: #8B5E3C;
         }
     </style>
 </head>
 
-<body>
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-body transition-colors duration-300">
 
     <header>
         <div class="container">
@@ -772,114 +73,967 @@
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="menu.html">Menu</a></li>
-                    <li><a href="lo-staff.html">Lo Staff</a></li>
-                    <li class="active"><a href="i-nostri-lavori.html">I Nostri Lavori</a></li>
+                    <li class="active"><a href="i-nostri-lavori.html" aria-current="page">I Nostri Lavori</a></li>
                     <li><a href="contatti.html">Contatti</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section class="works-page">
-            <div class="container">
-                <div class="section-title">
-                    <h1>Le Nostre Creazioni</h1>
-                    <p>Una "carrellata" delle nostre specialità artigianali: dalle torte per occasioni speciali alla
-                        piccola pasticceria quotidiana.</p>
+    <div class="relative bg-white dark:bg-gray-800 overflow-hidden">
+        <div class="absolute inset-0 pattern-stripes opacity-60"></div>
+        <div class="relative max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 text-center">
+            <h1
+                class="font-display text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 animate-fade-in-up">
+                I Nostri Lavori
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300 italic font-display">
+                Una "carrellata" delle nostre specialità artigianali: dalle torte per occasioni speciali alla piccola
+                pasticceria quotidiana.
+            </p>
+        </div>
+    </div>
+
+    <main class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-screen">
+
+        <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-buttons">
+            <button data-filter="all"
+                class="category-btn active px-5 py-2 rounded-full border border-primary/20 text-sm font-medium transition-all hover:bg-primary hover:text-white">Tutte</button>
+            <button data-filter="occasioni-speciali"
+                class="category-btn px-5 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-medium transition-all hover:border-primary">Occasioni
+                Speciali</button>
+            <button data-filter="per-i-piu-piccoli"
+                class="category-btn px-5 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-medium transition-all hover:border-primary">Per
+                i Più Piccoli</button>
+            <button data-filter="sfiziosita-dolci"
+                class="category-btn px-5 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-medium transition-all hover:border-primary">Sfiziosità
+                Dolci</button>
+            <button data-filter="aperitivi"
+                class="category-btn px-5 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-medium transition-all hover:border-primary">Aperitivi</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+
+            <!-- INIZIO GALLERIA AUTO-GENERATA -->
+            <!-- Occasioni Speciali -->
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004217.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
                 </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004231.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004377.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004401.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004529.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004531.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000004543.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000036526.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000037811.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000046548.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000046551.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000047706.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000055188.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000056722.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000065232.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000066166.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000066178.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000078087.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000081530.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000082603.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000085260.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000085753.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000085837.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1000085888.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 12054" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_12054.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 4234" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_4234.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 6893" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_6893.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 6938" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_6938.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
 
-                <div class="works-gallery">
-                    <!-- Torta Pistacchio -->
-                    <div class="work-card">
-                        <img src="assets/torta-pistacchio.avif" alt="Torta Pistacchio e Lamponi" width="600"
-                            height="600">
-                        <div class="work-info">
-                            <h3>Pistacchio e Lamponi</h3>
-                            <p>Delicatezza e croccantezza in ogni morso</p>
-                        </div>
-                    </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Monoporzione Cuore" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/monoporzione-cuore.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Monoporzione Festa Donna" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/monoporzione-festa-donna.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Monoporzione San Valentino" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/monoporzione-san-valentino.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Torta Avis" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/torta-avis.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Torta Cuore Rosa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/torta-cuore-rosa.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="occasioni-speciali"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Torta Festa Papa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/occasioni-speciali/torta-festa-papa.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <!-- Per I Piu Piccoli -->
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000000028.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000004209.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000004399.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
 
-                    <!-- Torta Minnie -->
-                    <div class="work-card">
-                        <img src="assets/torta-minnie.avif" alt="Torta di Compleanno Minnie" width="600" height="600">
-                        <div class="work-info">
-                            <h3>Torta Disney Minnie</h3>
-                            <p>Torte di compleanno personalizzate per i più piccoli</p>
-                        </div>
-                    </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000044715.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000048980.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000052610.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000056699.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000057740.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000061557.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000061903.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000062764.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000062775.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000062776.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000065237.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000083508.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1000084116.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 14952" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_14952.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 6883" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_6883.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 6897" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_6897.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 6923" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_6923.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="per-i-piu-piccoli"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Torta Minnie" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/per-i-piu-piccoli/torta-minnie.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <!-- Sfiziosita Dolci -->
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1000004549.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1000059693.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1000084795.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1000084796.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 4250" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_4250.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 4251" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_4251.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="1F73C1A8 4656 4508 B177 Ebed1513A993 1 All 4270" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/1f73c1a8-4656-4508-b177-ebed1513a993-1_all_4270.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Panna Cotta Frutti Bosco" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/panna-cotta-frutti-bosco.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="sfiziosita-dolci"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="Torta Pistacchio" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/sfiziosita-dolci/torta-pistacchio.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <!-- Aperitivi -->
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000000810.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000000811.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000000825.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000000832.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000001106.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000001107.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000001109.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/1000001116.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/IMG_20191216_183356.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/IMG_20191216_183421.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <div data-category="aperitivi"
+                class="gallery-item gallery-card group relative overflow-hidden rounded-2xl bg-card-light dark:bg-card-dark shadow-sm hover:shadow-xl transition-all duration-500">
+                <img alt="La Dolce Pausa" loading="lazy"
+                    class="w-full h-[300px] md:h-[350px] lg:h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="assets/lavori/aperitivi/IMG_20250420_074143_178MULTI_.avif" />
+                <div
+                    class="gallery-overlay absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                </div>
+            </div>
+            <!-- FINE GALLERIA AUTO-GENERATA -->
+        </div>
 
-                    <!-- Torta Cuore Rosa -->
-                    <div class="work-card">
-                        <img src="assets/torta-cuore-rosa.avif" alt="Torta Moderna Rosa" width="600" height="600">
-                        <div class="work-info">
-                            <h3>Passione Rosa</h3>
-                            <p>Torte moderne dal design elegante e pulito</p>
-                        </div>
-                    </div>
+    </main>
 
-                    <!-- Torta AVIS -->
-                    <div class="work-card">
-                        <img src="assets/torta-avis.avif" alt="Torta Anniversario AVIS" width="600" height="600">
-                        <div class="work-info">
-                            <h3>Ricorrenze e Anniversari</h3>
-                            <p>Creazioni uniche per i vostri eventi istituzionali</p>
-                        </div>
-                    </div>
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox"
+        class="fixed inset-0 z-[3000] hidden bg-black/95 backdrop-blur-sm flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <button id="lightbox-close" class="absolute top-4 right-4 text-white hover:text-gray-300 z-[3010] p-2"
+            aria-label="Chiudi visualizzazione">
+            <span class="material-icons-round text-4xl hidden md:block">close</span>
+            <!-- Più grande su mobile -->
+            <span class="material-icons-round text-5xl md:hidden bg-black/50 rounded-full p-1">close</span>
+        </button>
+        <div class="relative w-full h-full flex items-center justify-center p-4">
+            <img id="lightbox-img" src="" alt="Immagine ingrandita"
+                class="max-w-full max-h-full object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300" />
+        </div>
+    </div>
 
-                    <!-- Monoporzione Cuore -->
-                    <div class="work-card">
-                        <img src="assets/monoporzione-cuore.avif" alt="Monoporzione a Cuore" width="600" height="600">
-                        <div class="work-info">
-                            <h3>Monoporzioni d'Amore</h3>
-                            <p>Un piccolo pensiero per un grande momento</p>
-                        </div>
-                    </div>
-
-                    <!-- Festa del Papà -->
-                    <div class="work-card">
-                        <img src="assets/torta-festa-papa.avif" alt="Torta Festa del Papà" width="600" height="600">
-                        <div class="work-info">
-                            <h3>Festa del Papà</h3>
-                            <p>Torte speciali per i nostri supereroi</p>
-                        </div>
-                    </div>
-
-                    <!-- Festa della Donna -->
-                    <div class="work-card">
-                        <img src="assets/monoporzione-festa-donna.avif" alt="Festa della Donna" width="600"
-                            height="600">
-                        <div class="work-info">
-                            <h3>Festa della Donna</h3>
-                            <p>La dolcezza della mimosa in forma di cuore</p>
-                        </div>
-                    </div>
-
-                    <!-- San Valentino -->
-                    <div class="work-card">
-                        <img src="assets/monoporzione-san-valentino.avif" alt="San Valentino" width="600" height="600">
-                        <div class="work-info">
-                            <h3>San Valentino</h3>
-                            <p>Il regalo perfetto per chi ami</p>
-                        </div>
-                    </div>
-
-                    <!-- Panna Cotta -->
-                    <div class="work-card">
-                        <img src="assets/panna-cotta-frutti-bosco.avif" alt="Panna Cotta con Frutti di Bosco"
-                            width="600" height="600">
-                        <div class="work-info">
-                            <h3>Panna Cotta</h3>
-                            <p>Freschezza ai frutti di bosco</p>
-                        </div>
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>La Dolce Pausa</h3>
+                    <p>La tua caffetteria di fiducia a Colzate, dove la dolcezza è di casa dal mattino presto.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Info Veloci</h4>
+                    <p>Via Roma, 56/a, 24020 Colzate (BG)<br>T. 035 720874</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Seguici</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PasticceriaLadolcepausa/?locale=it_IT"
+                            class="social-icon facebook" target="_blank"></a>
+                        <a href="https://www.instagram.com/la_dolce_pausa/" class="social-icon instagram"
+                            target="_blank"></a>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
-
+        </div>
     </footer>
-    <script src="script.js"></script>
+
+    <!-- MOBILE DRAWER COMPONENT -->
+    <div id="mobile-drawer" class="mobile-drawer">
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <img src="assets/logo.svg" alt="La Dolce Pausa Logo" style="height: 3rem; width: auto;">
+                    <h2>La Dolce Pausa</h2>
+                </div>
+                <button class="drawer-close-btn" id="drawer-close-btn">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <nav class="drawer-nav">
+                <ul class="drawer-menu-list">
+                    <li>
+                        <a href="index.html" class="drawer-link group">
+                            <span class="material-icons-round">home</span>
+                            <span class="link-text">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html" class="drawer-link group">
+                            <span class="material-icons-round">restaurant_menu</span>
+                            <span class="link-text">Menu</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="i-nostri-lavori.html" class="drawer-link group">
+                            <span class="material-icons-round">photo_camera</span>
+                            <span class="link-text">I Nostri Lavori</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contatti.html" class="drawer-link group">
+                            <span class="material-icons-round">mail_outline</span>
+                            <span class="link-text">Contatti</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="feature-card">
+                    <div class="feature-glow"></div>
+                    <div style="position: relative; z-index: 10;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span class="material-icons-round"
+                                style="color: #f59e0b; font-size: 0.875rem;">auto_awesome</span>
+                            <span
+                                style="font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold; color: #a1a1aa;">Ultima
+                                Creazione</span>
+                        </div>
+                        <h4 class="font-display"
+                            style="font-size: 1.125rem; margin-bottom: 0.25rem; color: var(--color-text);">Briosches al
+                            gusto Kinder Bueno</h4>
+                        <p style="font-size: 0.875rem; color: #71717a; font-weight: 300;">Soffice impasto farcito con
+                            crema alla nocciola e cioccolato.</p>
+                        <div
+                            style="margin-top: 0.75rem; display: flex; align-items: center; color: var(--mobile-primary); font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Scopri di più
+                            <span class="material-icons-round"
+                                style="font-size: 0.875rem; margin-left: 0.25rem;">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="drawer-footer">
+                <div class="social-row">
+                    <a href="https://www.facebook.com/PasticceriaLadolcepausa/?locale=it_IT" target="_blank"
+                        style="color: #a1a1aa; transition: color 0.2s;">
+                        <svg style="width: 1.5rem; height: 1.5rem; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/la_dolce_pausa/  " target="_blank"
+                        style="color: #a1a1aa; transition: color 0.2s;">
+                        <svg style="width: 1.5rem; height: 1.5rem; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <a href="tel:+39035720874" class="drawer-cta-btn">
+                    <span class="material-icons-round">phone</span>
+                    Chiamaci Ora
+                </a>
+                <p
+                    style="text-align: center; font-size: 0.6875rem; color: #a1a1aa; margin-top: 1.5rem; letter-spacing: 0.025em;">
+                    Via Roma, 56/a, 24020 Colzate (BG)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.category-btn');
+            const items = document.querySelectorAll('.gallery-item');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button state
+                    buttons.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-white');
+                        b.classList.add('border-gray-300', 'dark:border-gray-600');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-white');
+                    btn.classList.remove('border-gray-300', 'dark:border-gray-600');
+
+                    // Filter logic
+                    const filter = btn.getAttribute('data-filter');
+
+                    items.forEach(item => {
+                        if (filter === 'all') {
+                            item.style.display = 'block';
+                        } else {
+                            if (item.getAttribute('data-category') === filter) {
+                                item.style.display = 'block';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+
+            // Lightbox logic
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const galleryImages = document.querySelectorAll('.gallery-item img');
+
+            function openLightbox(src) {
+                lightboxImg.src = src;
+                lightbox.classList.remove('hidden');
+                // Trigger reflow per avviare la transizione
+                void lightbox.offsetWidth;
+                lightbox.classList.remove('opacity-0');
+                lightboxImg.classList.remove('scale-95');
+                lightboxImg.classList.add('scale-100');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('opacity-0');
+                lightboxImg.classList.remove('scale-100');
+                lightboxImg.classList.add('scale-95');
+                setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                    lightboxImg.src = '';
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+
+            galleryImages.forEach(img => {
+                // Aggiunge il cursore a forma di mano per indicare che è cliccabile
+                img.parentElement.style.cursor = 'pointer';
+
+                // Aggiunge anche un'icona di ingrandimento se necessario (opzionale)
+                const overlay = img.parentElement.querySelector('.gallery-overlay');
+                if (overlay) {
+                    overlay.innerHTML = '<div class="absolute inset-0 flex items-center justify-center"><span class="material-icons-round text-white text-4xl drop-shadow-lg">zoom_in</span></div>';
+                }
+
+                img.parentElement.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Apre il lightbox usando la src dell'immagine cliccata
+                    openLightbox(img.src);
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+
+            // Chiude il lightbox cliccando fuori dall'immagine
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target.parentElement === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Chiude premendo il tasto Esc
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

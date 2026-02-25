@@ -2,752 +2,52 @@
 <html lang="it">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Menu | La Dolce Pausa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.growthbook.io">
+    <meta name="description"
+        content="Scopri il menù de La Dolce Pausa: colazioni artigianali, caffetteria, cioccolate, tè, infusi, aperitivi e pause pranzo golose.">
+    <meta property="og:title" content="Menu | La Dolce Pausa">
+    <meta property="og:description" content="Scopri il menù de La Dolce Pausa.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://www.ladolcepausacolzate.it/menu.html">
     <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
-            rel="stylesheet">
-    </noscript>
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        referrerpolicy="no-referrer" rel="stylesheet" />
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="style.css?v=cache_fix_final">
     <style>
-        /* 
-   Modern "Hygge" Bar Website Style
-   Palette: 
-   - Primary (Background): #FFFDD0 (Cream)
-   - Accent (Wood): #8B4513 (Saddle Brown)
-   - Accent Light (Wood Soft): #A0522D (Sienna)
-   - Neutral (White): #FFFFFF
-   - Text (Dark): #2D2D2D
-   - Natural (Sage): #87A96B (Desaturated Sage Green)
-*/
-
-
-        :root {
-            --color-primary: #d8c6afff;
-            /* pale-oak */
-            --color-accent: #b79d8cff;
-            /* khaki-beige */
-            --color-accent-light: #beb3a2ff;
-            /* khaki-beige-2 */
-            --color-white: #ffffff;
-            --color-neutral: #d3dee4ff;
-            /* alice-blue */
-            --color-text: #232c3bff;
-            /* jet-black */
-            --color-sage: #87A96B;
-
-            --font-heading: 'Lora', serif;
-            --font-body: 'Montserrat', sans-serif;
-
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--color-primary);
-            color: var(--color-text);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: var(--font-heading);
-            color: var(--color-text);
-            /* jet-black */
-            line-height: 1.3;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: var(--transition);
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header & Navigation */
-        header {
-            background-color: var(--color-primary);
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-text);
-            /* Jet Black for better contrast */
-        }
-
-        .logo-img {
-            height: 60px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-            z-index: 1001;
-        }
-
-        .mobile-menu-toggle span {
-            display: block;
-            width: 25px;
-            height: 3px;
-            background-color: var(--color-text);
-            margin: 5px 0;
-            transition: var(--transition);
-        }
-
-        .mobile-menu-toggle.active span:nth-child(1) {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-
-        .mobile-menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mobile-menu-toggle.active span:nth-child(3) {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
-
-        .nav-links a:hover {
-            color: var(--color-white);
-            /* White hover provides better contrast on Pale Oak background */
-        }
-
-        .btn-book {
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 12px 25px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .btn-book:hover {
-            background-color: var(--color-accent-light);
-            transform: translateY(-2px);
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 90vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .hero-bg img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(216, 198, 175, 0.9), rgba(216, 198, 175, 0.2));
-        }
-
-        .hero-content {
-            max-width: 600px;
-            padding: 40px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: var(--color-text);
-        }
-
-        .btn-cta {
-            display: inline-block;
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 15px 35px;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .btn-cta:hover {
-            background-color: var(--color-accent-light);
-        }
-
-        /* Sections General */
-        section {
-            padding: 50px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .section-title p {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Lo Staff & I Nostri Lavori */
-        .staff-page,
-        .works-page {
-            padding: 100px 0;
-        }
-
-        .staff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            margin-top: 50px;
-        }
-
-        .staff-member {
-            text-align: center;
-            background: var(--color-white);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .staff-member:hover {
-            transform: translateY(-10px);
-        }
-
-        .staff-img-placeholder {
-            width: 150px;
-            height: 150px;
-            background: var(--color-neutral);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid var(--color-accent);
-        }
-
-        .staff-member h3 {
-            margin-bottom: 10px;
-        }
-
-        .staff-member p {
-            color: var(--color-accent);
-            font-weight: 600;
-            font-style: italic;
-        }
-
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .work-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            aspect-ratio: 1/1;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            background: var(--color-neutral);
-        }
-
-        .work-item-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .work-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .work-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .work-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-            padding: 20px;
-            color: white;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .work-item:hover .work-overlay {
-            opacity: 1;
-        }
-
-        .work-overlay h3 {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-            color: white;
-        }
-
-        .work-overlay p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* In Evidenza (Menu Preview) */
-        .menu-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-
-        .menu-category {
-            background: var(--color-white);
-            padding: 40px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-        }
-
-        .category-icon {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 20px;
-            background-color: var(--color-accent);
-        }
-
-        /* SVG icons for categories */
-        .icon-breakfast {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,13H18.8L18,17L14,21H4L2,17V11H4V7L10,4.2L12,5.1V3H14V5.1L20,3V13M14,13H18L18,11H4V13H10C10,14.1 10.9,15 12,15S14,14.1 14,13M12,17C10.9,17 10,17.9 10,19H14C14,17.9 13.1,17 12,17Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .icon-lunch {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2H16C16,4.21 17.79,6 20,6' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .icon-coffee {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2,21V19H20V21H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20M6,5V13A2,2 0 0,0 8,15H14A2,2 0 0,0 16,13V5H6Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .menu-category h3 {
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-        }
-
-        .menu-list {
-            margin-bottom: 30px;
-        }
-
-        .menu-list li {
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .btn-center {
-            display: flex;
-            justify-content: center;
-            margin-top: 60px;
-        }
-
-        /* Contacts */
-        .contacts-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .info-item {
-            margin-bottom: 30px;
-        }
-
-        .info-item h4 {
-            color: var(--color-text);
-            /* Jet Black for better contrast */
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-
-        .map-container {
-            height: 400px;
-            background: #e5e5e5;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--color-accent);
-            color: var(--color-white);
-            padding: 60px 0 20px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 60px;
-            margin-bottom: 40px;
-        }
-
-        .footer-about h3 {
-            color: var(--color-white);
-            margin-bottom: 20px;
-        }
-
-        .footer-links h4 {
-            margin-bottom: 20px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .social-icon {
-            width: 24px;
-            height: 24px;
-            background-color: #232c3bff;
-        }
-
-        .social-icon.dark {
-            background-color: #232c3bff;
-        }
-
-        .social-icon.facebook {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .social-icon.instagram {
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z' /%3E%3C/svg%3E") center/contain no-repeat;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 10px;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 4px;
-        }
-
-        .newsletter-form button {
-            background-color: var(--color-text);
-            /* Dark button on dark footer? Or white? */
-            color: var(--color-white);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.85rem;
-            opacity: 0.8;
-        }
-
-        /* Awards Section */
-        .awards {
-            background-color: var(--color-white);
-        }
-
-        .awards-grid {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-        }
-
-        .award-item {
-            text-align: center;
-            max-width: 300px;
-        }
-
-        .award-img {
-            width: 200px;
-            height: auto;
-            margin: 0 auto 20px;
-            display: block;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 992px) {
-            .container {
-                padding: 0 30px;
-            }
-
-            .hero h1 {
-                font-size: 3rem;
-            }
-
-            .atmosfera-grid,
-            .menu-preview-grid,
-            .footer-grid,
-            .contacts-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-bg::after {
-                background: rgba(216, 198, 175, 0.8);
-            }
-
-            .footer-grid {
-                gap: 40px;
-                text-align: center;
-            }
-
-            .social-links {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 15px 0;
-            }
-
-            .logo-img {
-                height: 50px;
-            }
-
-            .logo span {
-                font-size: 1.2rem;
-            }
-
-            .mobile-menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 80%;
-                height: 100vh;
-                background-color: var(--color-primary);
-                flex-direction: column;
-                justify-content: center;
-                gap: 30px;
-                transition: 0.5s ease;
-                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
-                z-index: 1000;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 1.5rem;
-                font-family: var(--font-heading);
-            }
-
-            .hero {
-                height: 70vh;
-                text-align: center;
-            }
-
-            .hero-content {
-                padding: 20px;
-                margin: 0 auto;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .section-title {
-                margin-bottom: 40px;
-            }
-
-            .section-title h2 {
-                font-size: 2rem;
-            }
-
-            section {
-                padding: 40px 0;
-            }
-
-            .awards-grid {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .map-container {
-                height: 300px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .btn-cta {
-                padding: 12px 25px;
-                width: 100%;
-                text-align: center;
-            }
-
-            .staff-grid,
-            .works-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-    <style>
-        .page-header {
-            padding: 80px 0 40px;
-            text-align: center;
-            background-color: var(--color-white);
-        }
-
-        .full-menu {
-            padding-bottom: 100px;
-        }
-
-        .menu-section {
-            margin-bottom: 10px;
-        }
-
-        .menu-section h2 {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            font-size: 1.8rem;
-        }
-
-        .menu-section h2::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--color-accent);
-            opacity: 0.2;
-        }
-
-        .menu-items {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px dashed rgba(183, 157, 140, 0.3);
-            padding-bottom: 10px;
-        }
-
-        .item-name {
-            font-weight: 600;
-        }
-
-        .item-price {
-            color: var(--color-text);
-            /* Jet Black for better contrast */
-            font-family: var(--font-heading);
-            font-weight: 700;
-        }
-
-        @media (max-width: 768px) {
-            .menu-items {
-                grid-template-columns: 1fr;
-            }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .pattern-stripes {
+            background-image: repeating-linear-gradient(90deg,
+                    #B3E5FC,
+                    #B3E5FC 55px,
+                    #ffffff 55px,
+                    #ffffff 110px);
+        }
+
+        .dark .pattern-stripes {
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(50, 60, 70, 0.3) 40px,
+                    rgba(50, 60, 70, 0.3) 80px);
         }
     </style>
 </head>
 
-<body>
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-body transition-colors duration-300">
 
+    <!-- EXISTING NAVIGATION (Preserved as requested) -->
     <header>
         <div class="container">
             <nav>
@@ -762,8 +62,7 @@
                 </button>
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="lo-staff.html">Lo Staff</a></li>
+                    <li class="active"><a href="menu.html" aria-current="page">Menu</a></li>
                     <li><a href="i-nostri-lavori.html">I Nostri Lavori</a></li>
                     <li><a href="contatti.html">Contatti</a></li>
                 </ul>
@@ -771,63 +70,1126 @@
         </div>
     </header>
 
-    <div class="page-header">
-        <div class="container">
-            <h1>Le Nostre Proposte</h1>
-            <p>Qualità artigianale, ingredienti a chilometro zero.</p>
+    <div class="relative bg-white dark:bg-gray-800 overflow-hidden">
+        <div class="absolute inset-0 pattern-stripes opacity-60"></div>
+        <div class="relative max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 text-center">
+            <h1
+                class="font-display text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 animate-fade-in-up">
+                Le Nostre Proposte
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300 italic font-display">
+                Qualità artigianale, ingredienti a chilometro zero.
+            </p>
+            <div class="mt-8">
+                <a href="pdf.html"
+                    class="inline-flex items-center px-8 py-3 border border-transparent text-base font-bold rounded-full shadow-lg text-white bg-primary hover:bg-secondary hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">
+                    <i class="fas fa-file-pdf text-xl mr-3"></i>
+                    Menu in formato PDF
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <aside class="lg:w-1/4 hidden lg:block">
+                <div class="sticky top-28 space-y-8">
+                    <div
+                        class="bg-card-light dark:bg-card-dark rounded-xl p-6 shadow-sm border border-primary/5 dark:border-white/5">
+                        <h3 class="font-display text-xl font-bold mb-4 text-primary dark:text-white">Categorie</h3>
+                        <ul class="space-y-3" id="sidebar-menu">
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#caffetteria">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Caffetteria
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#specialita">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Specialità Caffetteria
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#cioccolate">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Cioccolate
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#te-infusi">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Tè, Infusi e Tisane
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#bibite">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Bibite e Succhi
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#aperitivi">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Aperitivi
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#vini-birre">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Vini e Birre
+                                </a>
+                            </li>
+                            <li>
+                                <a class="flex items-center group text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                                    href="#pranzo">
+                                    <span
+                                        class="w-2 h-2 rounded-full bg-transparent group-hover:bg-primary mr-3 transition-colors border border-gray-400 group-hover:border-primary"></span>
+                                    Pausa Pranzo
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- WiFi Info Card (Desktop) -->
+                    <div
+                        class="bg-card-light dark:bg-card-dark rounded-xl p-6 shadow-sm border border-primary/5 dark:border-white/5 text-center">
+                        <i class="fas fa-wifi text-3xl text-primary dark:text-gray-200 mb-3"></i>
+                        <h3 class="font-display text-lg font-bold text-gray-900 dark:text-white mb-1">Wi-Fi Ospiti</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Password:</p>
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded px-3 py-1.5 inline-block border border-gray-200 dark:border-gray-700">
+                            <span
+                                class="font-mono font-bold text-primary tracking-wide select-all">85ye5i9sdyeywtw</span>
+                        </div>
+                    </div>
+
+                    <!-- Image block preserved -->
+
+                </div>
+            </aside>
+            <div
+                class="lg:hidden w-full overflow-x-auto pb-4 pt-4 -mt-4 mb-4 scrollbar-hide sticky top-[72px] z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm py-2 shadow-sm transition-all duration-300 rounded-xl">
+                <div class="flex space-x-4 min-w-max px-4" id="mobile-menu-links">
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#caffetteria">Caffetteria</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#specialita">Specialità</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#cioccolate">Cioccolate</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#te-infusi">Tè e Infusi</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#bibite">Bibite</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#aperitivi">Aperitivi</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#vini-birre">Vini</a>
+                    <a class="bg-card-light dark:bg-card-dark text-gray-700 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium border border-primary/10 transition-colors duration-300"
+                        href="#pranzo">Pranzo</a>
+                </div>
+            </div>
+            <main class="lg:w-3/4 space-y-16">
+                <!-- WiFi Info (Mobile/Main Content) -->
+                <div
+                    class="lg:hidden bg-card-light dark:bg-card-dark rounded-xl p-4 shadow-sm border border-primary/5 dark:border-white/5 flex items-center justify-between mb-8">
+                    <div class="flex items-center">
+                        <div class="bg-white dark:bg-gray-800 p-2 rounded-full mr-3 shadow-sm">
+                            <i class="fas fa-wifi text-primary"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900 dark:text-white text-sm">Wi-Fi Guest</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Password gratuita</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-gray-800 px-3 py-1 rounded border border-gray-200 dark:border-gray-700">
+                        <span class="font-mono text-xs font-bold text-primary select-all">85ye5i9sdyeywtw</span>
+                    </div>
+                </div>
+
+                <!-- Caffetteria Section -->
+                <section class="scroll-mt-32" id="caffetteria">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span
+                                class="text-secondary font-display text-sm uppercase tracking-widest font-bold">L'Aroma
+                                del risveglio</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Caffetteria
+                            </h2>
+                        </div>
+                        <i class="fas fa-coffee text-3xl text-primary/80 dark:text-white/80 mb-1"></i>
+                    </div>
+
+                    <!-- I Classici -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">I Classici</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè espresso</span>
+                            <span class="font-bold text-primary">1.30 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè macchiato caldo</span>
+                            <span class="font-bold text-primary">1.30 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè decaffeinato</span>
+                            <span class="font-bold text-primary">1.50 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè corretto</span>
+                            <span class="font-bold text-primary">1.60 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè con panna montata</span>
+                            <span class="font-bold text-primary">2.50 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Macchiatone</span>
+                            <span class="font-bold text-primary">1.50 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Orzo e Ginseng -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Orzo e Ginseng
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè d'orzo</span>
+                            <span class="font-bold text-primary">1.60 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè d'orzo Grande</span>
+                            <span class="font-bold text-primary">1.90 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè ginseng</span>
+                            <span class="font-bold text-primary">1.60 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè ginseng Grande</span>
+                            <span class="font-bold text-primary">1.90 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Cappuccini e Latte -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Cappuccini e Latte
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Cappuccino</span>
+                            <span class="font-bold text-primary">1.60 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Cappuccino con panna</span>
+                            <span class="font-bold text-primary">2.80 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Cappuccino Moka</span>
+                            <span class="font-bold text-primary">2.00 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Cappuccino Special
+                                (Soia/Zymil)</span>
+                            <span class="font-bold text-primary">2.00 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Latte Bianco</span>
+                            <span class="font-bold text-primary">1.40 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Latte macchiato (Latte caldo e
+                                caffè a parte)</span>
+                            <span class="font-bold text-primary">2.30 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Latte Special (Soia o Zymil)</span>
+                            <span class="font-bold text-primary">1.80 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Latte Special macchiato</span>
+                            <span class="font-bold text-primary">2.20 €</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Specialità Caffetteria -->
+                <section class="scroll-mt-32" id="specialita">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Golosi
+                                e Ricercati</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Specialità
+                                Caffetteria</h2>
+                        </div>
+                        <i class="fas fa-star text-3xl text-primary/80 dark:text-white/80 mb-1"></i>
+                    </div>
+                    <!-- Caffè Speciali -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Caffè Speciali
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Caffè Marocchino</span>
+                                <span class="font-bold text-primary">1.60 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Espresso, cacao, crema di latte, cacao</p>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè Nocciolino</span>
+                            <span class="font-bold text-primary">1.80 €</span>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Mokaccino</span>
+                                <span class="font-bold text-primary">2.40 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Espresso, scaglie di cioccolata, panna montata</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cremino al caffè caldo</span>
+                                <span class="font-bold text-primary">2.90 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Crema golosa al gusto di espresso</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Caffè Goloso</span>
+                                <span class="font-bold text-primary">3.00 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Espresso, panna montata, granella di Nocciole</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Caffè Viennese</span>
+                                <span class="font-bold text-primary">3.80 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Espresso, cioccolata, panna montata, scaglie</p>
+                        </div>
+                    </div>
+
+                    <!-- Freddi & Creme -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Freddi & Creme
+                        <span class="text-base font-normal align-middle ml-2 text-gray-600 dark:text-gray-400">(solo nel
+                            periodo estivo)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè shakerato</span>
+                            <span class="font-bold text-primary">2.20 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Caffè shakerato con panna</span>
+                            <span class="font-bold text-primary">3.40 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Crema fredda al caffè</span>
+                            <span class="font-bold text-primary">2.90 €</span>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Golosissima alle
+                                    nocciole</span>
+                                <span class="font-bold text-primary">3.50 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Nocciolata, crema caffè, panna, granella</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Goloso al cioccolato</span>
+                                <span class="font-bold text-primary">3.50 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Topping cioccolato, crema caffè, panna, scaglie</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Crema Meringhetta</span>
+                                <span class="font-bold text-primary">3.50 €</span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Granelle meringa, crema caffè, spumiglia, cioccolato
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cioccolate Section -->
+                <section class="scroll-mt-32" id="cioccolate">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Le
+                                Classiche</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Menu
+                                Cioccolate <span class="text-3xl text-primary ml-3">3.50 €</span></h2>
+                        </div>
+                        <i class="fas fa-mug-hot text-3xl text-primary/80 dark:text-white/80 mb-1"></i>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <!-- Cioccolate Items -->
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al Rhum</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Per gli amanti dei sapori decisi e degli aromi
+                                vigorosi con un retrogusto delicato.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al
+                                    Peperoncino</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Piccante e provocante, un modo diverso di gustare il
+                                piacere della cioccolata.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata Classica</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Il gusto più classico per i puristi del piacere.
+                                Realizzata con finissimo cacao Olandese, è la vera cioccolata italiana.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata Extra
+                                    Fondente</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">La cioccolata "Amara" per chi ama i gusti forti.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata Bianca</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">A base di latte e burro di cacao, una riserva
+                                inesauribile di dolcezza.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al Gianduia</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Una ricetta tradizionale con tutto il gusto del
+                                gianduiotto fuso.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata alla Menta</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Speziata, aromatica, unica e sorprendente.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata alla Fragola</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Ricca di gusto, dolce e vellutata sul palato.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">C. Arancia e Cannella</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Un connubio intramontabile, un matrimonio pieno di
+                                sapore.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">C. Bianca e Scaglie
+                                    Cocco</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Cioccolata bianca con fiocchi di cocco.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al Torroncino</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Il gusto della mandorla e la glassa del torroncino
+                                avvolti nella pura cioccolata fondente.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata allo Zenzero</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Delicata cioccolata con note di zenzero.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al Caramello</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Per palati più esigenti, cioccolata con note di
+                                dolce caramello.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata all'Amaretto</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Avvolgente sinfonia per un gusto unico e
+                                inconfondibile di vero amaretto.</p>
+                        </div>
+
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Cioccolata al Caffè</span>
+                                <span class="font-bold text-primary"></span>
+                            </div>
+                            <p class="text-sm text-gray-500 italic">Per palati che non vogliono rinunciare al sapore del
+                                classico espresso, cioccolata con note di caffè.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-card-light dark:bg-card-dark p-4 rounded-lg mb-8 border-l-4 border-primary">
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">
+                            <i class="fas fa-info-circle mr-2 text-primary"></i>
+                            È possibile aggiungere fresca panna montata a qualsiasi scelta per un supplemento di <span
+                                class="font-bold text-primary">1.20 €</span>.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Tè, Infusi e Tisane -->
+                <section class="scroll-mt-32" id="te-infusi">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span
+                                class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Benessere
+                                in Tazza</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Tè, Infusi e
+                                Tisane</h2>
+                        </div>
+                        <i class="fas fa-leaf text-3xl text-green-600/80 mb-1"></i>
+                    </div>
+
+                    <!-- L'Ora del Tè -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">L'Ora del Tè
+                                (Tè in foglie)</h3>
+                            <span class="font-bold text-xl text-primary">2.80 €</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Earl Grey</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Tè nero al bergamotto, gusto
+                                    agrumato.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">English Breakfast</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Miscela tradizionale Ceylon e Assam,
+                                    gusto forte.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Green Tea Bio</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Tè verde Gunpowder, gusto pieno e
+                                    fragrante.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infusi -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">Infusi</h3>
+                            <span class="font-bold text-xl text-primary">3.50 €</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Armonia dell'Anima</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Karkadè, rosa canina, arancia, mela,
+                                    mango, amarena.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Frutti di Bosco</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Uvetta, ribes, sambuco e ibisco.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Fuoco del Caminetto</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Ibisco, rosa canina, arancia,
+                                    mandorle, cannella (gusto mela/cannella).</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Limone e Zenzero</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Limone, lemongrass e zenzero (gusto
+                                    fresco e pepato).</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Mangia e Bevi Tropicale</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Uvetta, ribes nero, mela, ananas,
+                                    mango, papaya, cocco.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Melograno Arancia</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Papaya, mango, mela, karkadè,
+                                    arancia, melagrana.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Mela e Cannella</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Mela, rosa canina, karkadè,
+                                    cannella, arancia.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Raggio di Sole</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Mango, mela, cocco, anice, cannella,
+                                    cardamomo, zenzero, liquirizia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tisane -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">Tisane e
+                                Camomilla</h3>
+                            <span class="font-bold text-xl text-primary">2.80 €</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Stomach Plus Wellness Bio</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Anice, Finocchio, Cumino, Camomilla
+                                    (digestiva).</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Tisana della Montagna</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Melissa, verbena, tiglio, sambuco,
+                                    salvia, menta.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Camomilla in Fiore Bio</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Fiori interi di camomilla
+                                    matricaria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bibite e Succhi -->
+                <section class="scroll-mt-32" id="bibite">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Fresco
+                                Piacere</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Bibite e
+                                Succhi</h2>
+                        </div>
+                        <i class="fas fa-glass-cheers text-3xl text-primary/80 dark:text-white/80 mb-1"></i>
+                    </div>
+
+                    <!-- Bibite alla Frutta -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">Bibite alla
+                                Frutta (Drink) <span
+                                    class="text-base font-normal align-middle ml-2 text-gray-600 dark:text-gray-400">(solo
+                                    nel periodo estivo)</span></h3>
+                            <span class="font-bold text-xl text-primary">3.00 €</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Polpa di frutta italiana con acqua
+                            frizzante/naturale e ghiaccio.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <span class="bg-gray-100 dark:bg-card-dark p-2 rounded text-center text-sm font-bold">Menta
+                                e Lime</span>
+                            <span
+                                class="bg-gray-100 dark:bg-card-dark p-2 rounded text-center text-sm font-bold">Pesca</span>
+                            <span
+                                class="bg-gray-100 dark:bg-card-dark p-2 rounded text-center text-sm font-bold">Fragola</span>
+                            <span
+                                class="bg-gray-100 dark:bg-card-dark p-2 rounded text-center text-sm font-bold">Sambuco</span>
+                            <span
+                                class="bg-gray-100 dark:bg-card-dark p-2 rounded text-center text-sm font-bold">Menta</span>
+                        </div>
+                    </div>
+
+                    <!-- Bibite Fresche -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Bibite Fresche
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Galvanina Bio</span>
+                                <span class="text-xs text-gray-500">Arancia Rossa, Carota, Mirtillo, Chinotto,
+                                    Limonata</span>
+                            </div>
+                            <span class="font-bold text-primary">3.60 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Spremuta fresca di arance</span>
+                            <span class="font-bold text-primary">3.80 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Frullato di frutta fresca</span>
+                            <span class="font-bold text-primary">5.00 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-gray-800 dark:text-gray-100">Bibite in bottiglietta</span>
+                                <span class="text-xs text-gray-500">Aranciata, Tonica, Sprite, Coca Cola, Lemon
+                                    Soda</span>
+                            </div>
+                            <span class="font-bold text-primary">2.80 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Bibite in lattina (Estathé)</span>
+                            <span class="font-bold text-primary">-</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Bricchetto Estathé</span>
+                            <span class="font-bold text-primary">1.80 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Succhi di Frutta -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">Succhi di
+                                Frutta</h3>
+                            <span class="font-bold text-xl text-primary">2.90 €</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">100% Gusto Italiano 200ml</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 dark:bg-card-dark px-3 py-1 rounded-full text-sm">Ace</span>
+                            <span class="bg-gray-100 dark:bg-card-dark px-3 py-1 rounded-full text-sm">Albicocca</span>
+                            <span class="bg-gray-100 dark:bg-card-dark px-3 py-1 rounded-full text-sm">Ananas</span>
+                            <span class="bg-gray-100 dark:bg-card-dark px-3 py-1 rounded-full text-sm">Pesca</span>
+                            <span class="bg-gray-100 dark:bg-card-dark px-3 py-1 rounded-full text-sm">Pera</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Succo al Mirtillo</span>
+                            <span class="font-bold text-primary">3.00 €</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Aperitivi -->
+                <section class="scroll-mt-32" id="aperitivi">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Relax
+                                e Gusto</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Aperitivi
+                            </h2>
+                        </div>
+                        <i class="fas fa-cocktail text-3xl text-orange-500/80 mb-1"></i>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 italic mb-6">(Aperitivo servito con stuzzichini salati)
+                    </p>
+
+                    <!-- Alcolici -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Alcolici - 5.50 €
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Americano</h4>
+                            <p class="text-xs text-gray-500">Bitter, Vermouth, Soda</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Aperol Spritz</h4>
+                            <p class="text-xs text-gray-500">Prosecco, Aperol, Soda</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Bellini</h4>
+                            <p class="text-xs text-gray-500">Polpa di pesca, Prosecco</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Spritz Sbagliato</h4>
+                            <p class="text-xs text-gray-500">Prosecco, Bitter Campari, Soda</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Mimosa</h4>
+                            <p class="text-xs text-gray-500">Spumante Brut, Succo d'Arancia</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Negroni</h4>
+                            <p class="text-xs text-gray-500">Gin, Vermouth Rosso, Bitter Campari</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Negroni Sbagliato</h4>
+                            <p class="text-xs text-gray-500">Spumante Brut, Bitter Campari, Martini Rosso</p>
+                        </div>
+                    </div>
+
+                    <!-- Analcolici -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Analcolici - 5.00
+                        €</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Sanbitter Emozione Pompelmo</h4>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Sanbitter Emozione Passion Fruit</h4>
+                        </div>
+                    </div>
+
+                    <!-- I Classici -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">I Classici - 4.00
+                        €</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Crodino / Crodino arancia rossa</h4>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Sanbitter / Campari Soda</h4>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vini e Birre -->
+                <section class="scroll-mt-32" id="vini-birre">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span
+                                class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Cantina</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Vini e Birre
+                            </h2>
+                        </div>
+                        <i class="fas fa-wine-glass text-3xl text-red-700/80 mb-1"></i>
+                    </div>
+
+                    <!-- Calice di Vino -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary">Calice di Vino
+                            </h3>
+                            <span class="font-bold text-xl text-primary">5.50 €</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Bianchi</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Lugana DOC, Gewürztraminer DOC</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Rossi</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Merlot Garda DOC, Valpolicella
+                                    Ripasso DOC, Morellino di Scansano DOCG</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-gray-100">Prosecco</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Extra Dry Valdobbiadene DOCG</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottiglie -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Bottiglie</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Castel Dama Franciacorta
+                                Satén</span>
+                            <span class="font-bold text-primary">30 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Ca' del Bosco Brut Prestige</span>
+                            <span class="font-bold text-primary">45 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Champagne De Montguy Premier
+                                Cru</span>
+                            <span class="font-bold text-primary">50 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Birre -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Birre</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Birra Italica</span>
+                            <span class="font-bold text-primary">5.00 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Birra Peroncino</span>
+                            <span class="font-bold text-primary">4.00 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Birra Becks</span>
+                            <span class="font-bold text-primary">4.50 €</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pausa Pranzo -->
+                <section class="scroll-mt-32" id="pranzo">
+                    <div
+                        class="flex items-end justify-between mb-8 border-b border-primary/20 dark:border-white/10 pb-4">
+                        <div>
+                            <span class="text-secondary font-display text-sm uppercase tracking-widest font-bold">Pausa
+                                Gustosa</span>
+                            <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white mt-1">Pausa Pranzo
+                            </h2>
+                        </div>
+                        <i class="fas fa-utensils text-3xl text-gray-600/80 dark:text-gray-300/80 mb-1"></i>
+                    </div>
+
+                    <!-- Basi -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Basi</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Focaccia Classica</span>
+                            <span class="font-bold text-primary">7.50 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Focaccia Integrale</span>
+                            <span class="font-bold text-primary">7.50 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Piadine</span>
+                            <span class="font-bold text-primary">6.50 €</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-baseline border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <span class="font-bold text-gray-800 dark:text-gray-100">Toast</span>
+                            <span class="font-bold text-primary">6.00 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Farciture -->
+                    <h3 class="text-2xl font-display font-bold text-primary dark:text-secondary mb-4">Farciture
+                        Disponibili</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Bresaola</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Fontina, bresaola, insalata e grana.</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Deliziosa</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Prosciutto cotto, mozzarella, pomodori,
+                                insalata, maionese.</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Estivo</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Pomodoro, mozzarella, insalata, cotto.
+                            </p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Fresco</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Pomodori, origano, mozzarella, olio di
+                                oliva.</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Pausa</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Mozzarella, prosciutto crudo, insalata
+                                lattuga, pomodori, origano.</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">Profumi</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Scamorza, speck, insalata e noci.</p>
+                        </div>
+                        <div class="border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <h4 class="font-bold text-gray-800 dark:text-gray-100">4 Formaggi</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Mozzarella, fontina, scamorza, grana.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
         </div>
     </div>
 
-    <main class="full-menu">
-        <div class="container">
-
-            <section class="menu-section">
-                <h2>Colazioni</h2>
-                <div class="menu-items">
-                    <div class="menu-item"><span class="item-name">Croissant Artigianale (Vuoto/Farcito)</span><span
-                            class="item-price">€1.50</span></div>
-                    <div class="menu-item"><span class="item-name">Pain au Chocolat</span><span
-                            class="item-price">€2.00</span></div>
-                    <div class="menu-item"><span class="item-name">Yogurt Greco con Granola e Miele</span><span
-                            class="item-price">€4.50</span></div>
-                    <div class="menu-item"><span class="item-name">Avocado Toast con Uovo in camicia</span><span
-                            class="item-price">€8.00</span></div>
-                    <div class="menu-item"><span class="item-name">Bowl di Frutta Stagionale</span><span
-                            class="item-price">€5.00</span></div>
-                    <div class="menu-item"><span class="item-name">Pancake allo Sciroppo d'Acero</span><span
-                            class="item-price">€6.50</span></div>
-                </div>
-            </section>
-
-
-
-            <section class="menu-section">
-                <h2>Caffetteria & Drink</h2>
-                <div class="menu-items">
-                    <div class="menu-item"><span class="item-name">Espresso Blend 100% Arabica</span><span
-                            class="item-price">€1.20</span></div>
-                    <div class="menu-item"><span class="item-name">Cappuccino Tradizionale</span><span
-                            class="item-price">€1.80</span></div>
-                    <div class="menu-item"><span class="item-name">Specialty Coffee (V60 / Chemex)</span><span
-                            class="item-price">€4.50</span></div>
-                    <div class="menu-item"><span class="item-name">Flat White</span><span
-                            class="item-price">€3.00</span></div>
-                    <div class="menu-item"><span class="item-name">Matcha Latte</span><span
-                            class="item-price">€4.00</span></div>
-                    <div class="menu-item"><span class="item-name">Selezione di Tè e Infusi</span><span
-                            class="item-price">€3.50</span></div>
-                </div>
-            </section>
-
-        </div>
-    </main>
-
+    <!-- REPLACED FOOTER with the one from index.html (Standard CSS) -->
     <footer>
         <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>La Dolce Pausa</h3>
+                    <p>La tua caffetteria di fiducia a Colzate, dove la dolcezza è di casa dal mattino presto.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Info Veloci</h4>
+                    <p>Via Roma, 56/a, 24020 Colzate (BG)<br>T. 035 720874</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Seguici</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PasticceriaLadolcepausa/?locale=it_IT"
+                            class="social-icon facebook" target="_blank"></a>
+                        <a href="https://www.instagram.com/la_dolce_pausa/" class="social-icon instagram"
+                            target="_blank"></a>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </footer>
-    <script src="script.js"></script>
+
+
+    <!-- NEW MOBILE DRAWER COMPONENT -->
+    <div id="mobile-drawer" class="mobile-drawer">
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <img src="assets/logo.svg" alt="La Dolce Pausa Logo" style="height: 3rem; width: auto;">
+                    <h2>La Dolce Pausa</h2>
+                </div>
+                <button class="drawer-close-btn" id="drawer-close-btn">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <nav class="drawer-nav">
+                <ul class="drawer-menu-list">
+                    <li>
+                        <a href="index.html" class="drawer-link group">
+                            <span class="material-icons-round">home</span>
+                            <span class="link-text">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html" class="drawer-link group">
+                            <span class="material-icons-round">restaurant_menu</span>
+                            <span class="link-text">Menu</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="i-nostri-lavori.html" class="drawer-link group">
+                            <span class="material-icons-round">photo_camera</span>
+                            <span class="link-text">I Nostri Lavori</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contatti.html" class="drawer-link group">
+                            <span class="material-icons-round">mail_outline</span>
+                            <span class="link-text">Contatti</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="feature-card">
+                    <div class="feature-glow"></div>
+                    <div style="position: relative; z-index: 10;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span class="material-icons-round"
+                                style="color: #f59e0b; font-size: 0.875rem;">auto_awesome</span>
+                            <span
+                                style="font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold; color: #a1a1aa;">Ultima
+                                Creazione</span>
+                        </div>
+                        <h4 class="font-display"
+                            style="font-size: 1.125rem; margin-bottom: 0.25rem; color: var(--color-text);">Briosches al
+                            gusto Kinder Bueno</h4>
+                        <p style="font-size: 0.875rem; color: #71717a; font-weight: 300;">Soffice impasto farcito con
+                            crema alla nocciola e cioccolato.</p>
+                        <div
+                            style="margin-top: 0.75rem; display: flex; align-items: center; color: var(--mobile-primary); font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Scopri di più
+                            <span class="material-icons-round"
+                                style="font-size: 0.875rem; margin-left: 0.25rem;">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="drawer-footer">
+                <div class="social-row">
+                    <a href="https://www.facebook.com/PasticceriaLadolcepausa/?locale=it_IT" target="_blank"
+                        style="color: #a1a1aa; transition: color 0.2s;">
+                        <svg style="width: 1.5rem; height: 1.5rem; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/la_dolce_pausa/  " target="_blank"
+                        style="color: #a1a1aa; transition: color 0.2s;">
+                        <svg style="width: 1.5rem; height: 1.5rem; fill: currentColor;" viewBox="0 0 24 24">
+                            <path
+                                d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+                <a href="tel:+39035720874" class="drawer-cta-btn">
+                    <span class="material-icons-round">phone</span>
+                    Chiamaci Ora
+                </a>
+                <p
+                    style="text-align: center; font-size: 0.6875rem; color: #a1a1aa; margin-top: 1.5rem; letter-spacing: 0.025em;">
+                    Via Roma, 56/a, 24020 Colzate (BG)
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
