@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Menu PDF | La Dolce Pausa</title>
+  <meta property="og:site_name" content="La Dolce Pausa">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "La Dolce Pausa",
+      "url": "https://ladolcepausa.eu/"
+    }
+    </script>
+  <meta name="description" content="Scarica e visualizza il menu in PDF de La Dolce Pausa.">
+  <meta property="og:title" content="Menu PDF | La Dolce Pausa">
+  <meta property="og:type" content="website">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="style.css?v=cache_fix_final">
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    #pdf-container {
+      position: relative;
+      overflow: auto;
+      padding-top: 80px;
+      padding-bottom: 40px;
+      min-height: 100vh;
+    }
+
+    #pdf-container canvas {
+      display: block;
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Loading spinner */
+    .loader {
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border-left-color: #8B5E3C;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-body transition-colors duration-300">
+
+  <!-- Header with Back Button -->
+  <div
+    class="fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-sm z-50 flex items-center px-4 sm:px-6 lg:px-8 border-b border-primary/10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+      <a href="menu.html"
+        class="inline-flex items-center text-primary dark:text-secondary hover:text-secondary dark:hover:text-primary font-bold transition-colors">
+        <i class="fas fa-arrow-left mr-2"></i> Torna al Menu
+      </a>
+    </div>
+  </div>
+
+  <div id="pdf-container">
+    <div id="loading" class="text-center font-display text-lg text-primary mt-10">
+      <div class="loader"></div>
+      Caricamento del menu...
+    </div>
+  </div>
+
+  <!-- PDF.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script>
+    const url = './menu.pdf'; // percorso del tuo PDF
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+    (async () => {
+      try {
+        const loadingTask = pdfjsLib.getDocument(url);
+        const pdf = await loadingTask.promise;
+        const container = document.getElementById('pdf-container');
+        document.getElementById('loading').style.display = 'none';
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+
+          // Use a high resolution scale to ensure sharp rendering on retina/mobile screens
+          const baseScale = 2.5;
+          const viewport = page.getViewport({ scale: baseScale });
+
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          await page.render({ canvasContext: context, viewport }).promise;
+          container.appendChild(canvas);
+        }
+      } catch (error) {
+        console.error("Error loading PDF:", error);
+        const loadingDiv = document.getElementById('loading');
+        loadingDiv.innerHTML = '<i class="fas fa-exclamation-circle text-red-500 mb-2 text-3xl"></i><br>Impossibile caricare il PDF. Riprova più tardi.';
+        loadingDiv.className = 'text-center font-display text-lg mt-10 text-gray-800 dark:text-gray-200';
+      }
+    })();
+
+    // Rerender on resize to adjust scale if needed could be complex, 
+    // basic CSS width:100% usually handles responsive canvas well enough
+    // for just viewing, which we added with max-width and % width.
+  </script>
+</body>
+
+</html>
